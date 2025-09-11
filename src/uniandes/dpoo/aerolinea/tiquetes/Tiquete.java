@@ -17,9 +17,12 @@ public class Tiquete {
 		super();
 		this.codigo = codigo;
 		this.tarifa = tarifa;
-		this.usado = usado;
 		this.vuelo = vuelo;
 		this.clienteComprador = clienteComprador;
+		//Agregar al cliente que lo compró
+		//Para esto, toca utilizar "this", que se encarga de tomar al objeto que actual
+		//this.codigo significa que al objeto actual, en su atributo de codigo, le asignamos este valor
+		clienteComprador.agregarTiquete(this);
 	}
 	//getCliente
 	public Cliente getCliente() {

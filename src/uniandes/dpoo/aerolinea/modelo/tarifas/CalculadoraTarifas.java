@@ -1,13 +1,9 @@
 package uniandes.dpoo.aerolinea.modelo.tarifas;
 
-import java.util.ArrayList;
-import java.util.Collection;
-
 import uniandes.dpoo.aerolinea.modelo.Aeropuerto;
 import uniandes.dpoo.aerolinea.modelo.Ruta;
 import uniandes.dpoo.aerolinea.modelo.Vuelo;
 import uniandes.dpoo.aerolinea.modelo.cliente.Cliente;
-import uniandes.dpoo.aerolinea.tiquetes.Tiquete;
 
 public abstract class CalculadoraTarifas {
 	//Como tiene flechas punteadas, se aprovecha de Cliente y de Vuelo

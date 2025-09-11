@@ -1,8 +1,5 @@
 package uniandes.dpoo.aerolinea.modelo.cliente;
 
-import uniandes.dpoo.aerolinea.modelo.Vuelo;
-import uniandes.dpoo.aerolinea.tiquetes.Tiquete;
-
 public class ClienteNatural extends Cliente {
 	
 	//Creamos los metodos que recibe
@@ -27,7 +24,7 @@ public class ClienteNatural extends Cliente {
 	@Override
 	public String getIdentificador() {
 		// TODO Auto-generated method stub
-		return null;
+		return nombre;
 	}
 
 

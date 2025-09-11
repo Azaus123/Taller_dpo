@@ -4,6 +4,7 @@ import java.io.IOException;
 import uniandes.dpoo.aerolinea.exceptions.InformacionInconsistenteException;
 import uniandes.dpoo.aerolinea.modelo.Aerolinea;
 import uniandes.dpoo.aerolinea.persistencia.CentralPersistencia;
+import uniandes.dpoo.aerolinea.persistencia.PersistenciaAerolineaJson;
 import uniandes.dpoo.aerolinea.persistencia.TipoInvalidoException;
 
 public class ConsolaArerolinea extends ConsolaBasica
@@ -18,9 +19,14 @@ public class ConsolaArerolinea extends ConsolaBasica
         try
         {
             unaAerolinea = new Aerolinea( );
-            // String archivo = this.pedirCadenaAlUsuario( "Digite el nombre del archivo json con la información de una aerolinea" );
-            String archivo = "tiquetes.json"; 
-            unaAerolinea.cargarTiquetes( "./datos/" + archivo, CentralPersistencia.JSON );
+            //String archivo = this.pedirCadenaAlUsuario( "Digite el nombre del archivo json con la información de una aerolinea" );
+            unaAerolinea.cargarAerolinea( "./datos/" + "aerolinea.json", CentralPersistencia.JSON);
+            unaAerolinea.cargarTiquetes( "./datos/" + "tiquetes.json", CentralPersistencia.JSON );
+            //Utilizarla: esto crea un nuevo archivo llamado nueva_aero con la info cargada
+            PersistenciaAerolineaJson persistencia = new PersistenciaAerolineaJson();
+            persistencia.salvarAerolinea("./datos/" + "nueva_aero.json", unaAerolinea);
+            
+            
         }
         catch( TipoInvalidoException e )
         {
@@ -41,4 +47,6 @@ public class ConsolaArerolinea extends ConsolaBasica
         ConsolaArerolinea ca = new ConsolaArerolinea( );
         ca.correrAplicacion( );
     }
+
+	
 }

@@ -27,9 +27,22 @@ public class Aeropuerto
 	
 	
 	//Hacer el metodo Aeropuerto: un constructor: no toma el mapa de codigos ni el radio
-	public Aeropuerto(String nombre, String codigo, String nombreCiudad, double latitud, double longitud) {
+	public Aeropuerto(String nombre, String codigo, String nombreCiudad, double latitud, double longitud) throws AeropuertoDuplicadoException{
 		this.nombre = nombre;
+		//El codigo del nuevo aeropuerto debe quedar almacenado
+		//En el conjunto de codigosUtilizados
+		//Paso 1: Buscar si el codigo ya existe
+		if (codigosUtilizados.contains(codigo)) { //Si el codigo ya existe
+			//Toca lanzar el error
+			//Pero nada de imprimirlo, eso se hace cuando se utilice el constructor
+			//En el constructor ==> throw new
+			//En el uso del constructor ==_> try: () catch (AeropuertoDuplicadoException e) {Sysout(e.getMessage()}
+			throw new AeropuertoDuplicadoException(codigo);	
+		}
+		//No ponemos nada en el else debido a que el throw new ya hará que se detenga el código
 		this.codigo = codigo;
+		//El codigo del nuevo aeropuerto debe agregarse al conjunto
+		codigosUtilizados.add(codigo);
 		this.nombreCiudad = nombreCiudad;
 		this.latitud = latitud;
 		this.longitud = longitud;

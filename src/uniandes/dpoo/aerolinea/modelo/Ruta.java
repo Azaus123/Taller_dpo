@@ -18,14 +18,13 @@ public class Ruta
 	
 	//Metodos
 	//Ruta, que utiliza a dos aeropuertos, toca importar la clase
-    public Ruta(Aeropuerto origen, Aeropuerto destino, String horaSalida, String horaLlegada, String codigoRuta) {
-		super();
+    public Ruta(Aeropuerto origen2, Aeropuerto destino2, String horaSalida, String horaLlegada, String codigoRuta) {
 		this.horaSalida = horaSalida;
 		this.horaLlegada = horaLlegada;
 		this.codigoRuta = codigoRuta;
 		//Son tambien atributos,los utilizamos
-		this.origen = origen;
-		this.destino = destino;
+		this.origen = origen2;
+		this.destino = destino2;
 	}
     //getCodigoRuta
     public String getCodigoRuta() {
@@ -85,6 +84,7 @@ public class Ruta
     	int h_horaLlegada = getHoras(horaLlegada);
     	int m_horaLlegada = getMinutos(horaLlegada);
     	int total_minutos_horaLlegada = h_horaLlegada*60 + m_horaLlegada;
+    	//Calcular la diferencia
     	int retorno = total_minutos_horaLlegada - total_minutos_horaSalida;
     	return retorno;
     }

@@ -15,28 +15,25 @@ public abstract class Cliente {
 	
 	//Debemos tener atributos de las listas, ya que todos los clientes tienen listas
 	//Deben ser de tipo protected para que quienes hereden a esta clase los puedan usar
+	
+	//Propios de la clase:
 	protected List<Tiquete> tiquetesSinUsar;
 	protected List<Tiquete> tiquetesUsados;
-	protected String tipocliente;
-	protected String identificador;
-	protected Tiquete tiquete;
-	protected Vuelo vuelo;
 	
-	//Metodo constructor (solo definido, nada hecho)
+	//Metodo constructor 
+	//Es comun a ambos clientes
 	public Cliente() {
 		//Debe inicializar las listas de tiquetes del cliente
-		tiquetesSinUsar = new ArrayList<Tiquete>();
-		tiquetesUsados = new ArrayList<Tiquete>();
+		this.tiquetesSinUsar = new ArrayList<Tiquete>();
+		this.tiquetesUsados = new ArrayList<Tiquete>();
 
 	}
-	//Metodo getTipoCliente
-	public String getTipoCliente() {
-		return tipocliente;
-	}
-	//Metodo getIdentificador()
-	public String getIdentificador() {
-		return identificador;
-	}
+	//Metodo getTipoCliente, no se implementa porque varia segun el cliente
+	public abstract String getTipoCliente();
+	
+	//Metodo getIdentificador 
+	public abstract String getIdentificador();
+	
 	//Metodo agregarTiquete
 	public void agregarTiquete(Tiquete tiquete) {
 		tiquetesSinUsar.addLast(tiquete);
@@ -59,13 +56,18 @@ public abstract class Cliente {
 		//Y moverlos a la lista de usados
 		//Para esto lo mejor es un iterador
 		//Paso 1. Buscar cuales tiquetes salen
-		for(Iterator<Tiquete> iterador_ticks = ticks_vuelo.iterator(); iterador_ticks.hasNext();) {
+		Iterator<Tiquete> iterador_ticks = ticks_vuelo.iterator();
+		while (iterador_ticks.hasNext()) {
 			//obtenemos el tiquete
-    		Tiquete t1 = iterador_ticks.next();
+		    Tiquete t1 = iterador_ticks.next();
     		//Buscamos si esta en la lista de sin usar
     		if(tiquetesSinUsar.contains(t1)) {
+    			//Lo marcamos como usado
     			t1.marcarComoUsado();
+    			//Lo agregamos a los tiquetes usados
     			tiquetesUsados.add(t1);
+    			//Lo eliminamos de los tiquetes in usar
+    			tiquetesSinUsar.remove(t1);
     		}
     	}
 	} 

@@ -1,5 +1,7 @@
 package uniandes.dpoo.aerolinea.modelo.cliente;
 
+import java.util.Iterator;
+
 import org.json.JSONObject;
 
 import uniandes.dpoo.aerolinea.modelo.Vuelo;
@@ -18,7 +20,6 @@ public class ClienteCorporativo extends Cliente
     public int PEQUENA = 3;
     private String nombreEmpresa;
     private int tamanoEmpresa;
-    private String identificador;
 
     //Generamos el metodo constructor
 	public ClienteCorporativo(String nombreEmpresa, int tamanoEmpresa) {
@@ -44,7 +45,7 @@ public class ClienteCorporativo extends Cliente
 	@Override
 	//Metodo getIdentificador()
 	public String getIdentificador() {
-		return identificador;
+		return nombreEmpresa;
 	}
 		
 

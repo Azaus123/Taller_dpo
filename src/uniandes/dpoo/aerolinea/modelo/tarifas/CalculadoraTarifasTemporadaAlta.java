@@ -14,7 +14,7 @@ public class CalculadoraTarifasTemporadaAlta extends CalculadoraTarifas {
 		
 		Ruta ruta = vuelo.getRuta();
 		int distancia = calcularDistanciaVuelo(ruta);
-		return distancia*COSTO_POR_KM; //No importa el cliente que sea
+		return (int) distancia*COSTO_POR_KM; //No importa el cliente que sea
 	}
 
 	@Override

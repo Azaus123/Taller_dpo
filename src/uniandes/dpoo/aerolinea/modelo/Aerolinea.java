@@ -1,10 +1,10 @@
 package uniandes.dpoo.aerolinea.modelo;
 
 import java.io.IOException;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -61,6 +61,9 @@ public class Aerolinea
      */
     public Aerolinea( )
     {
+    	//No es necesario ponerle this ya que no recibe parametros que
+    	//tenga el mismo nombre que los atributos
+    	//por lo que java entiende que se refiere a los atributos a modificar
         aviones = new LinkedList<Avion>( );
         rutas = new HashMap<String, Ruta>( );
         vuelos = new LinkedList<Vuelo>( );
@@ -171,7 +174,7 @@ public class Aerolinea
     	Vuelo vuelo_encontrado = null;
     	if (!ruta.equals(null)) {
     	for(Vuelo vuelo: getVuelos()) {
-    		if ((vuelo.getRuta() == ruta) && (vuelo.getFecha() == fechaVuelo)){
+    		if ((vuelo.getRuta() == ruta) && (vuelo.getFecha().equals(fechaVuelo))){
     			vuelo_encontrado = vuelo;
     			break;
     		} 
@@ -198,6 +201,8 @@ public class Aerolinea
     	Collection<Tiquete> listado_tics = new ArrayList<Tiquete>();
         // TODO implementar
     	for(Vuelo v: getVuelos()) {
+    		//se usa .addAll ya que este metodo
+    		//agrega todos los elementos de la collection a la coleccion actual
     		listado_tics.addAll(v.getTiquetes());
     	}
         return listado_tics;
@@ -286,26 +291,64 @@ public class Aerolinea
     public void programarVuelo( String fecha, String codigoRuta, String nombreAvion ) throws Exception
     {
         // TODO Implementar el método
-    	//Encontrar al avion
-    	Avion avi = new Avion(nombreAvion, 0);
+    	//Paso 1: Verificar si hay un problema con los datos
+    	
+    	//Una fecha esta mal si su formato noo es YYYY-MM-DD
+    	//Es decir, si no tiene 10 caracteres
+    	
+    	//Un codigoRuta esta mal si no se encuentra en el registro
+    	//rutas es un mapa cuyas llaves son codigos de rutas y su valor asociado son rutas
+    	//Por lo que si el codigoRuta no se encuentra en esas llaves, no existe
+    	
+    	//El nombre de un avion debe estar en el registro
+    	List<String> nombre_aviones = new ArrayList<String>();
+    	for(Avion av : getAviones()) {
+    		nombre_aviones.add(av.getNombre());
+    	}
+    	if((fecha.length() != 10) || rutas.containsKey(codigoRuta)==false || nombre_aviones.contains(nombreAvion)==false) {
+    		throw new Exception();
+    	}
+    	//Saber si el avion a utilizar no esta ocupado
+    	//Que un avion este ocupado en ese tiempo indica que ese mismo avion en ese mismo tiempo esta ocupado
+    	//Es decir, esta realizando otro vuelo
+    	//Paso 1: Encontrar al avion
+    	Avion avion_encontrado = null;
     	for(Avion av: getAviones()) {
-    		if (av.getNombre().equals(nombreAvion)) {
-    			avi = av;
+    		if(av.getNombre().equals(nombreAvion)) {
+    			avion_encontrado = av;
     			break;
     		}
     	}
-    	if (avi.getCapacidad() == 0) {
-    		throw new Exception();
+    	//Paso 2: Buscar todos los vuelos que realiza ese avion en esa fecha
+    	//Para eso toca iterar sobre los vuelos con esas caracteristicas
+    	Ruta ruta_encontrada = getRuta(codigoRuta);
+    	LocalTime h_inicio_re = LocalTime.parse( ruta_encontrada.getHoraSalida());  
+		LocalTime h_fin_re = LocalTime.parse(ruta_encontrada.getHoraLlegada());
+		
+    	for(Vuelo v : getVuelos()) {
+    		//Si paso en el mismo dia, no sabemos a qué hora
+    		if (v.getAvion().equals(avion_encontrado) && v.getFecha().equals(fecha)) {
+    			//Tomamos las horas de inicio y de fin del vuelo que estamos leyendo
+    			//Si esas horas de inicio y fin escogidas se solapan con las de ruta_encontrada, no se puede
+    			//Sé que se solapan si h_inicio <= h_inicio_rut_encontrada <= h_fin (11:00 y las 13, están las 12:00
+    			//O si h_inicio <= h_inicio_rut_encontrada <= h_fin 
+    			//Para esto, en vez de hacerlo directo, se puede hacer con una libreria
+    			 LocalTime h_inicio = LocalTime.parse( v.getRuta().getHoraSalida());  
+    			 LocalTime h_fin = LocalTime.parse( v.getRuta().getHoraLlegada());
+    		     // Verificar si está en el rango
+    		     if (h_inicio_re.isAfter(h_inicio) && h_inicio_re.isBefore(h_fin) || h_fin_re.isAfter(h_inicio) && h_fin_re.isBefore(h_fin)) {
+    		    	 throw new Exception();
+  
+    		}
+    		}
     	}
-    	//Saber si no esta ocupado
-    	//Avion no debe estar ocupado
-    	Vuelo vev = getVuelo(codigoRuta, fecha);
-    	if (vev.getAvion() != avi) {
-    		Vuelo vuelo = new Vuelo(getRuta(codigoRuta), fecha,avi);
-    		vuelos.add(vuelo);
-    	}else {
-    		throw new Exception();
-    	}
+    	
+    	
+    	//Crear un nuevo vuelo en caso que no haya problema
+    
+    	Vuelo nuevo_vuelo = new Vuelo(rutas.get(codigoRuta), fecha,avion_encontrado);
+    	vuelos.add(nuevo_vuelo);
+    	
     	
     	
     }
@@ -328,17 +371,30 @@ public class Aerolinea
     public int venderTiquetes( String identificadorCliente, String fecha, String codigoRuta, int cantidad ) throws VueloSobrevendidoException, Exception
     {
         // TODO Implementar el método
-    	Cliente c1 = clientes.get(identificadorCliente);
-    	//Valor antes
-    	int valor_antes = c1.calcularValorTotalTiquetes();
-    	Vuelo vev = getVuelo(codigoRuta, fecha);
-    	String temporada_baja = "01,02,03,04,05,09,10,11";
-    	CalculadoraTarifas calc = new CalculadoraTarifasTemporadaAlta();
-    	if (temporada_baja.contains(fecha.substring(5, 7))) {
-        	calc = new CalculadoraTarifasTemporadaBaja();
+    	int valor_despues = 0;
+    	int valor_antes = 0;
+    	
+    	try {
+        	Cliente c1 = clientes.get(identificadorCliente);
+        	//Valor antes
+        	valor_antes = c1.calcularValorTotalTiquetes();
+        	Vuelo vev = getVuelo(codigoRuta, fecha);
+        	String temporada_baja = "01,02,03,04,05,09,10,11";
+        	CalculadoraTarifas calc = new CalculadoraTarifasTemporadaAlta();
+        	if (temporada_baja.contains(fecha.substring(5, 7))) {
+            	calc = new CalculadoraTarifasTemporadaBaja();
+        	}
+        	if (vev.getTiquetes().size() + cantidad > vev.getAvion().getCapacidad()) {
+        		throw new VueloSobrevendidoException(vev);
+        	}
+        	vev.venderTiquetes(c1, calc, cantidad);
+        	valor_despues = c1.calcularValorTotalTiquetes();
+    		
     	}
-    	vev.venderTiquetes(c1, calc, cantidad);
-    	int valor_despues = c1.calcularValorTotalTiquetes();
+    	catch(Exception e){
+    		System.out.println("No se pudo realizar la transacción");
+    	}
+
     	
         return valor_despues - valor_antes;
     }

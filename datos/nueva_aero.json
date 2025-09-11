@@ -1,0 +1,51 @@
+{
+  "aviones": [
+    {
+      "nombre_avion": "av_origen",
+      "capacidad": 20
+    },
+    {
+      "nombre_avion": "av_destino",
+      "capacidad": 20
+    }
+  ],
+  "vuelos": [{
+    "fecha": "2024-11-05",
+    "nombre_avion": "av_origen",
+    "codigoRuta": "4558"
+  }],
+  "clientes": [
+    {
+      "tipo": "Corporativo",
+      "tamanoEmpresa": 2,
+      "nombreEmpresa": "Boeing"
+    },
+    {
+      "tipo": "Corporativo",
+      "tamanoEmpresa": 3,
+      "nombreEmpresa": "Apple"
+    },
+    {"nombre": "Bob"},
+    {"nombre": "Alice"},
+    {"nombre": "Ivan"}
+  ],
+  "rutas": {"4558": {
+    "codigoRuta": "4558",
+    "horaLlegada": "10:20",
+    "origen": {
+      "nombre_ciudad": "CiudadOrigen",
+      "codigo": "OR1",
+      "latitud": 6.25,
+      "longitud": -75.56,
+      "nombre": "Aeropuerto Origen"
+    },
+    "destino": {
+      "nombre_ciudad": "CiudadDestino",
+      "codigo": "DS1",
+      "latitud": 4.65,
+      "longitud": -74.08,
+      "nombre": "Aeropuerto Destino"
+    },
+    "horaSalida": "12:20"
+  }}
+}

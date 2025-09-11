@@ -48,8 +48,11 @@ public class GeneradorTiquetes
     public static void registrarTiquete( Tiquete unTiquete )
     {
         // TODO implementar
-    	//Aqui pues indicar que ya fue vendido, para eso podemos usar una funcion de Tiquete:
-    	unTiquete.marcarComoUsado();
+    	//Aqui pues indicar que ya fue vendido, para eso
+    	//Agregamos su codigo al conjunto de codigos
+    	//No se puede usar marcarcomousado() ya que vendido es distinto a usado
+    	codigos.add(unTiquete.getCodigo());
+    	
     }
 
     /**
